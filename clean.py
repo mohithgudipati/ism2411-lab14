@@ -1,3 +1,9 @@
+#Reflection:
+
+#1. I would say the filling of blank quantity_sold with the average was the most ambigious. The placeholder 9,999 values brought up the average to 11, but the middle value is just 3. The additinal info I would want to know is why the quantities are blank.
+#2. I wrote each comment to give the purpose foor each action taken in the code. As an example I said I dropped the rows with no order_id or order_date because without them, you can't tell which order it is or when it happened.
+#3. One thing I did not expect was the sheer amount of missing and placeholder values in the dataset. There also were negative prices as the retrun values and I think 65 dates that could not even be read.
+
 import pandas as pd
 
 #Exercise 1: Inspect
@@ -63,3 +69,14 @@ print(df.describe())
 #    a small number of extremely large orders pull the average up.
 df = df[df["quantity_sold"] != 9999]
 print("Shape after removing 9999 rows:", df.shape)
+
+# Exercise 7: Save and reload the cleaned data
+df.to_csv("data/clean_sales.csv", index=False)
+
+# Reload without parse_dates: order_date comes back as text, because a CSV file has no date type.
+check = pd.read_csv("data/clean_sales.csv")
+check.info()
+
+# Reload with parse_dates: order_date is real date again.
+check = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+check.info()
