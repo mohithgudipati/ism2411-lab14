@@ -43,3 +43,23 @@ df["unit_price"] = df["unit_price"].astype(float)
 df["quantity_sold"] = df["quantity_sold"].astype(int)
 df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 print(df.dtypes)
+
+# Exercise 5: Check duplicates
+print("Duplicate rows:", df.duplicated().sum())
+df = df.drop_duplicates()
+print("Shape after removing duplicates:", df.shape)
+
+# Exercise 6: Describe
+print(df.describe())
+
+# Things that look wrong in describe()
+# 1. The biggest quantity_sold is 9,999, but most of the order totals are under 10.
+#    ordering 9,999 items is unrealistic. It was most likely placed in as a placeholder.
+#    I need to remove the rows that contain this because they are errors, not real orders.
+# 2. Some revenue numbers are negative and the lowest is -3,268.
+#    These are returns which meanns the money goes back to the customer.
+#    I kept them because they are real money values.
+#    value (about 145). A few very big orders pull the average up.
+#    a small number of extremely large orders pull the average up.
+df = df[df["quantity_sold"] != 9999]
+print("Shape after removing 9999 rows:", df.shape)
